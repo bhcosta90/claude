@@ -83,6 +83,17 @@ O brainstorming só está concluído quando esses documentos existirem e a valid
 6. **Validar**: `node $D/scripts/validar.mjs docs-bhcosta90/<branch> --fase final`, com o mesmo
    critério da fase 1.
 
+## Specs e planos de outras skills
+
+Outras skills podem querer gravar o próprio documento (ex.: a superpowers grava o design em
+`docs/superpowers/specs/` e o plano em `docs/superpowers/plans/`). Nada disso vai para
+`docs/superpowers/`:
+
+- O design do brainstorming não vira arquivo próprio: o conteúdo entra no `negocio.md` (problema,
+  escopo, RNs, cenários) e no `tecnico.md` (solução e decisões).
+- O plano de implementação, se houver, fica em `docs-bhcosta90/<branch-ativa>/plano.md`.
+- Nenhum desses documentos é commitado separadamente.
+
 ## O validador
 
 `scripts/validar.mjs` confere o que é mecânico; a revisão do conteúdo continua sendo sua.
