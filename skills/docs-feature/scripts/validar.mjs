@@ -17,7 +17,7 @@ const PENDENTE = /A definir após implementação/i;
 // Trechos dos modelos que indicam campo ainda não preenchido.
 const MARCADORES = [
   'AAAA-MM-DD',
-  '<link do monday>',
+  '<link do card>',
   '<branch>',
   'Inicial | Final',
   'Feature | Bugfix | Hotfix',

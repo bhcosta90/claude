@@ -1,6 +1,6 @@
 # <id-do-card> <nome da feature>: documentação técnica
 
-- **Card**: <link do monday>
+- **Card**: <link do card>
 - **Branch**: `<branch>`
 - **Atualizado em**: AAAA-MM-DD
 

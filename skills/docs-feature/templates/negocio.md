@@ -1,6 +1,6 @@
 # <id-do-card> <nome da feature>: documentação de negócio
 
-- **Card**: <link do monday>
+- **Card**: <link do card>
 - **Branch**: `<branch>`
 - **Tipo**: Feature | Bugfix | Hotfix
 - **Atualizado em**: AAAA-MM-DD

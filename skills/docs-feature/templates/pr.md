@@ -4,7 +4,7 @@
 
 # Descrição
 
-**Card**: <link do monday>
+**Card**: <link do card>
 
 ## O que muda
 

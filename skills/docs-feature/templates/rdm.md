@@ -1,6 +1,6 @@
 # <id-do-card> <nome da feature>: requisição de mudança
 
-- **Card**: <link do monday>
+- **Card**: <link do card>
 - **Tipo**: Feature | Bugfix | Hotfix
 - **Risco**: Baixo | Médio | Alto <!-- e o motivo em uma frase -->
 - **Responsável pelo deploy**:

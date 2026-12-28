@@ -9,7 +9,7 @@ GitHub, ele aparece sozinho.
 
 ```mermaid
 flowchart LR
-    card([Card do monday]) --> tipo{"Qual o tipo<br/>do card?"}
+    card(["Card<br/>monday · Jira · GitHub · Azure DevOps"]) --> tipo{"Qual o tipo<br/>do card?"}
 
     tipo -->|Feature| F1
     tipo -->|Bugfix| B1

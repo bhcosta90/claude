@@ -1,6 +1,6 @@
 # <id-do-card> <nome da feature>: roteiro de QA
 
-- **Card**: <link do monday>
+- **Card**: <link do card>
 - **Branch**: `<branch>`
 - **Tipo**: Feature | Bugfix | Hotfix
 - **Versão**: Inicial | Final <!-- Inicial: brainstorming. Final: após a implementação -->

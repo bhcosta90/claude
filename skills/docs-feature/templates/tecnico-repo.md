@@ -1,6 +1,6 @@
 # <id-do-card> <nome da feature>: impacto em <nome-do-repositorio>
 
-- **Card**: <link do monday>
+- **Card**: <link do card>
 - **Repositório**: <nome, URL ou caminho local>
 - **Branch**: `<branch>`
 - **Status**: Pendente | Aplicado <!-- Pendente: só planejado. Aplicado: alterado depois da aprovação -->
