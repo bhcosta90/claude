@@ -3,6 +3,7 @@
 - **Card**: <link do card>
 - **Tipo**: Feature | Bugfix | Hotfix
 - **Risco**: Baixo | Médio | Alto <!-- e o motivo em uma frase -->
+- **Monitoramento**: Datadog | Sentry | Não <!-- Datadog ou Sentry: detalhes no monitoramento.md -->
 - **Responsável pelo deploy**:
 - **Janela sugerida**: <!-- ex.: horário de menor uso; hotfix: imediato -->
 
@@ -28,7 +29,7 @@
 
 ## Validação pós-deploy
 
-<!-- O que conferir em produção logo depois; pode referenciar o smoke test do qa.md -->
+<!-- O que conferir em produção logo depois; pode referenciar o smoke test do qa.md e os monitores do monitoramento.md -->
 
 ## Plano de rollback
 

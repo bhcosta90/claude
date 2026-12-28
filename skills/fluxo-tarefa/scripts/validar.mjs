@@ -24,6 +24,8 @@ const MARCADORES = [
   'Alta | Média | Baixa',
   'Baixo | Médio | Alto',
   'Pendente | Aplicado',
+  'Pendente | Criado',
+  'Datadog | Sentry',
   'Não executado | Passou | Falhou',
 ];
 
@@ -182,6 +184,29 @@ export function obrigatorios(tipo, fase) {
   return fase === 'inicial' ? [base, ['tecnico.md']] : [[...base, ...entrega], ['tecnico.md', ...entrega]];
 }
 
+/** Ferramenta citada num campo ("Datadog" ou "Sentry"); null se for outra coisa ou o texto do modelo. */
+function ferramentaEm(caminho, nomeDoCampo) {
+  if (!existsSync(caminho)) return null;
+  const valor = campo(semComentarios(readFileSync(caminho, 'utf8')), nomeDoCampo) ?? '';
+  if (valor.includes('|')) return null;
+  return /\b(datadog|sentry)\b/i.exec(valor)?.[1].toLowerCase() ?? null;
+}
+
+/** O monitoramento.md é opcional, mas precisa bater com o campo **Monitoramento** do rdm.md. */
+function errosDeMonitoramento(raiz) {
+  const doc = join(raiz, 'monitoramento.md');
+  const noRdm = ferramentaEm(join(raiz, 'rdm.md'), 'Monitoramento');
+  if (!existsSync(doc)) {
+    return noRdm ? [`monitoramento.md: não existe, mas o rdm.md diz que o monitoramento é no ${noRdm}`] : [];
+  }
+  const noDoc = ferramentaEm(doc, 'Ferramenta');
+  if (!noDoc) return ['monitoramento.md: Ferramenta não preenchida (Datadog ou Sentry)'];
+  if (noDoc !== noRdm) {
+    return [`monitoramento.md: usa ${noDoc}, mas o campo Monitoramento do rdm.md não diz o mesmo`];
+  }
+  return [];
+}
+
 /** Texto de uma seção (sem comentários e sem campos "- **X**:" vazios), até o próximo título de mesmo nível ou acima. */
 export function conteudoDaSecao(texto, nome) {
   const limpo = semComentarios(texto);
@@ -228,6 +253,8 @@ export function validar(raiz, { fase, tipo } = {}) {
       if (!pos || /^não se aplica/i.test(pos)) erros.push('negocio.md: seção Pós-incidente não preenchida');
     }
   }
+
+  if (final) erros.push(...errosDeMonitoramento(raiz));
 
   const pastas = [raiz, ...subpastasDeRepositorio(raiz)];
   const cobertas = new Set();

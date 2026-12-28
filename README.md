@@ -150,5 +150,5 @@ ccm status   # confere se ficou algo para enviar
 Resumo do que o Claude segue em todos os projetos:
 
 - **Implementação nova**: se a branch for `main`, `master` ou `develop`, cria `<prefixo>/<id-do-card>` a partir da `main`/`master`, com o prefixo (`feature/`, `bugfix/` ou `hotfix/`) tirado do tipo do card (monday, Jira, GitHub ou Azure DevOps). Feature começa pela skill `brainstorming`; bugfix e hotfix, pela causa raiz.
-- **Fluxo e documentação** (skill `fluxo-tarefa`), em `docs-bhcosta90/<branch>/` no repositório do projeto: `negocio.md` (RNs e cenários BDD), `tecnico.md`, `qa.md`, `rdm.md` e `pr.md`, gerados em fases que mudam conforme o tipo, e um validador que precisa passar em cada fase. O fluxograma está em [`skills/fluxo-tarefa/fluxo.md`](skills/fluxo-tarefa/fluxo.md).
+- **Fluxo e documentação** (skill `fluxo-tarefa`), em `docs-bhcosta90/<branch>/` no repositório do projeto: `negocio.md` (RNs e cenários BDD), `tecnico.md`, `qa.md`, `rdm.md`, `pr.md` e, se eu quiser, `monitoramento.md` (Datadog ou Sentry), gerados em fases que mudam conforme o tipo, e um validador que precisa passar em cada fase. O fluxograma está em [`skills/fluxo-tarefa/fluxo.md`](skills/fluxo-tarefa/fluxo.md).
 - **Git**: a `develop` nunca entra em outra branch. "Merge com a develop" significa levar a branch **para** a `develop`.
