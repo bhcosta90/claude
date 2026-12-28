@@ -6,6 +6,7 @@
 2. **Brainstorming**: toda implementação nova começa pela skill `brainstorming`, mesmo que eu não peça.
 3. **Documentação no brainstorming**: ao concluir o brainstorming, use a skill `docs-feature` para gerar os documentos da feature em `docs-bhcosta90/<branch-ativa>/`. O brainstorming só está concluído quando eles existirem, mesmo que a skill `brainstorming` não peça ou que eu não lembre de pedir.
 4. **Documentação após a implementação**: ao concluir a implementação, use de novo a skill `docs-feature` para finalizar o `qa.md` e gerar o `rdm.md` e o `pr.md`. A implementação só está concluída quando o validador da skill não acusar erros. Prints só quando eu pedir, com a skill `prints-medreview`.
+5. **Specs e planos**: os de qualquer skill (inclusive da superpowers) não vão para `docs/superpowers/`. O design do brainstorming vira o `negocio.md` e o `tecnico.md` da `docs-feature`, e o plano de implementação, se houver, fica em `docs-bhcosta90/<branch-ativa>/plano.md`. Nada disso é commitado separadamente.
 
 ## Git: develop nunca entra nas branches
 
