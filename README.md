@@ -7,7 +7,7 @@ Minha configuração global do [Claude Code](https://claude.com/claude-code), ve
 | Caminho | Conteúdo |
 |---|---|
 | `CLAUDE.md` | Instruções globais: fluxo de implementação nova e regras de Git |
-| `skills/docs-feature/` | Skill própria: documentação de feature (negócio, técnico, QA, RDM) |
+| `skills/fluxo-tarefa/` | Skill própria: documentação de feature (negócio, técnico, QA, RDM) |
 | `skills/commit/` | Skill própria: commits separados por contexto |
 | `commands/` | Comandos personalizados (ex.: `/cherry-pick-release`) |
 | `skills.lock.json` | Lista das skills de terceiros (nome e origem), instaladas via `npx skills` |
@@ -150,7 +150,7 @@ ccm status   # confere se ficou algo para enviar
 Resumo do que o Claude segue em todos os projetos:
 
 - **Implementação nova**: se a branch for `main`, `master` ou `develop`, cria `bhcosta90/feature/<slug>` a partir da `main`/`master`; começa pela skill `brainstorming`.
-- **Documentação** (skill `docs-feature`), em `docs-bhcosta90/<branch>/` no repositório do projeto:
+- **Documentação** (skill `fluxo-tarefa`), em `docs-bhcosta90/<branch>/` no repositório do projeto:
   - no brainstorming: `negocio.md`, `tecnico.md`, `qa.md` (versão inicial) e uma pasta por outro repositório afetado;
   - após a implementação: `qa.md` (versão final) e `rdm.md`.
 - **Git**: a `develop` nunca entra em outra branch. "Merge com a develop" significa levar a branch **para** a `develop`.
