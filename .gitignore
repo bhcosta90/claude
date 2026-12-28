@@ -15,6 +15,12 @@ skills/*
 !skills/docs-feature/**
 !skills/commit/
 !skills/commit/**
+!skills/commit-pr/
+!skills/commit-pr/**
+!skills/commit-develop-local/
+!skills/commit-develop-local/**
+!skills/commit-main-local/
+!skills/commit-main-local/**
 
 !CLAUDE.md
 !Makefile
