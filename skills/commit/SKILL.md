@@ -65,7 +65,11 @@ Formato:
 <corpo opcional>
 ```
 
-- **`<id>`**: o número da tarefa tirado da branch — a primeira sequência de 6 ou mais dígitos no nome (`feature/13498206899` → `13498206899`, `fix/13213557510-export` → `13213557510`). Sem número na branch, use `000`.
+- **`<id>`**: o id do card tirado da branch, logo depois do prefixo (`feature/`, `bugfix/`, `hotfix/`, `fix/`). O card pode ser do monday, do Jira, do GitHub ou do Azure DevOps:
+  - chave do Jira (letras maiúsculas, hífen e número): `feature/ABC-123-export` → `ABC-123`;
+  - número (monday, GitHub, Azure DevOps): `feature/13498206899` → `13498206899`, `bugfix/482-login` → `482`.
+
+  Sem id logo depois do prefixo (ex.: `feature/exportar-relatorio`), use `000`.
 - **Antes de escrever as mensagens, leia o hook `commit-msg`** (`.git/hooks/commit-msg` ou o de `git config core.hooksPath`), se existir. Alguns repositórios recusam o id no começo e o próprio hook acrescenta o prefixo `<id>: `. Nesse caso escreva só `<tipo>(<escopo>): <descrição>` e deixe o hook completar. O resultado no `git log` é o mesmo formato. No plano, mostre a mensagem como ela vai ficar no log.
 - **`<tipo>`**: `feat` (comportamento novo), `fix` (corrige bug), `refactor` (muda estrutura sem mudar comportamento), `perf`, `test` (só testes), `docs`, `chore` (build, dependências, configuração, ferramentas), `style` (só formatação).
 - **`<escopo>`**: a área do sistema em minúsculas, uma palavra curta, de preferência a que o repositório já usa no `git log` (ex.: `enquete`, `resumo`, `mcp`, `database`, `claude`). Omita os parênteses se não houver escopo claro.
