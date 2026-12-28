@@ -2,6 +2,7 @@
 
 - **Card**: <link do monday>
 - **Branch**: `<branch>`
+- **Tipo**: Feature | Bugfix | Hotfix
 - **Versão**: Inicial | Final <!-- Inicial: brainstorming. Final: após a implementação -->
 - **Atualizado em**: AAAA-MM-DD
 

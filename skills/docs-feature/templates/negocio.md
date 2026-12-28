@@ -75,3 +75,13 @@ Funcionalidade: <nome da feature>
 ## Dúvidas em aberto
 
 <!-- O que ainda não foi decidido. Não invente: registre aqui e pergunte. -->
+
+## Pós-incidente
+
+<!-- Só em hotfix, na fase 3. Em feature e bugfix: "Não se aplica: <tipo>". -->
+
+- **Linha do tempo**: <!-- quando começou, quando foi percebido, quando foi corrigido -->
+- **Quem foi afetado**: <!-- usuários, volume, dados -->
+- **Causa raiz**: <!-- em linguagem de negócio; o detalhe técnico fica no tecnico.md -->
+- **Por que escapou**: <!-- teste, revisão ou monitoramento que faltou -->
+- **Ações para não repetir**: <!-- com responsável; correção definitiva vira card de bugfix -->

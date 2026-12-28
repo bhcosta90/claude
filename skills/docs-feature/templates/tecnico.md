@@ -4,6 +4,13 @@
 - **Branch**: `<branch>`
 - **Atualizado em**: AAAA-MM-DD
 
+## Causa raiz
+
+<!--
+Bugfix e hotfix: o que causava o erro, com caminho do código, e por que a correção resolve.
+Hotfix paliativo: diga o que fica para a correção definitiva. Feature: "Não se aplica: feature".
+-->
+
 ## Visão geral da solução
 
 ## Decisões

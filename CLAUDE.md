@@ -3,8 +3,8 @@
 ## Implementação nova
 
 1. **Branch**: se estiver em `main`, `master` ou `develop`, crie a branch a partir da `main`/`master` atualizada, com o nome definido pela skill `docs-feature`. Nunca a partir da `develop`.
-2. **Brainstorming**: toda implementação nova começa pela skill `brainstorming`, mesmo que eu não peça.
-3. **Documentação**: use a skill `docs-feature` ao concluir o brainstorming e ao concluir a implementação, mesmo que eu não peça. Cada etapa só termina quando a skill diz que terminou.
+2. **Começo**: feature começa pela skill `brainstorming`, mesmo que eu não peça. Bugfix e hotfix começam por reproduzir o erro e achar a causa raiz (skill `systematic-debugging`), sem brainstorming; hotfix faz a menor mudança que resolve.
+3. **Documentação**: use a skill `docs-feature` em cada fase que ela define para o tipo (no começo, ao concluir a implementação e, em hotfix, no pós-incidente), mesmo que eu não peça. Cada etapa só termina quando a skill diz que terminou.
 4. **Specs e planos** de qualquer skill vão para `docs-bhcosta90/<branch-ativa>/`, nunca para `docs/superpowers/` (detalhes na `docs-feature`).
 
 ## Git: develop nunca entra nas branches

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 
-import { casosDeTeste, regrasDefinidas, secoesVazias, validar } from './validar.mjs';
+import { casosDeTeste, regrasDefinidas, secoesVazias, tipoDaPasta, validar } from './validar.mjs';
 
 const NEGOCIO = `# 1 X: documentação de negócio
 
@@ -166,6 +166,53 @@ describe('validar', () => {
     const { avisos } = validar(raiz);
     assert.ok(avisos.some((a) => a.includes('prints/solto.png')));
     assert.ok(avisos.some((a) => a.includes('CT01: não está no formato BDD')));
+  });
+
+  it('descobre o tipo pelo campo Tipo ou pelo caminho', () => {
+    escrever('qa.md', qa('Inicial', ct('CT01', 'RN01')).replace('- **Versão**', '- **Tipo**: Bugfix\n- **Versão**'));
+    assert.equal(tipoDaPasta(raiz), 'bugfix');
+    const hotfix = join(raiz, 'docs-bhcosta90', 'hotfix', '123');
+    mkdirSync(hotfix, { recursive: true });
+    assert.equal(tipoDaPasta(hotfix), 'hotfix');
+    assert.equal(tipoDaPasta(join(raiz, 'docs-bhcosta90')), 'feature');
+  });
+
+  it('hotfix inicial só exige o qa.md e não confere RN sem negocio.md', () => {
+    escrever('qa.md', qa('Inicial', ct('CT01', 'RN01'), ''));
+    const { erros, avisos } = validar(raiz, { tipo: 'hotfix' });
+    assert.deepEqual(erros, []);
+    assert.ok(!avisos.some((a) => a.includes('não cita nenhuma RN')));
+  });
+
+  it('hotfix final exige rdm e pr, mas não negocio nem tecnico', () => {
+    escrever('qa.md', qa('Final', FINAL_CT('CT01', 'RN01'), ''));
+    const { erros } = validar(raiz, { tipo: 'hotfix' });
+    assert.deepEqual(erros.sort(), ['pr.md: não existe', 'rdm.md: não existe']);
+  });
+
+  it('pós-incidente exige negocio, tecnico e a seção Pós-incidente preenchida', () => {
+    escrever('qa.md', qa('Final', FINAL_CT('CT01', 'RN01') + FINAL_CT('CT02', 'RN02'), ''));
+    escrever('rdm.md', '# R\n\nok\n');
+    escrever('pr.md', '# P\n\nok\n');
+    let { erros } = validar(raiz, { tipo: 'hotfix', fase: 'pos-incidente' });
+    assert.ok(erros.includes('negocio.md: não existe'));
+    assert.ok(erros.includes('tecnico.md: não existe'));
+
+    escrever('tecnico.md', TECNICO);
+    escrever('negocio.md', `${NEGOCIO}\n## Pós-incidente\n\n- **Causa raiz**:\n- **Por que escapou**:\n`);
+    ({ erros } = validar(raiz, { tipo: 'hotfix', fase: 'pos-incidente' }));
+    assert.deepEqual(erros, ['negocio.md: seção Pós-incidente não preenchida']);
+
+    escrever('negocio.md', `${NEGOCIO}\n## Pós-incidente\n\n- **Causa raiz**: índice ausente\n`);
+    assert.deepEqual(validar(raiz, { tipo: 'hotfix', fase: 'pos-incidente' }).erros, []);
+  });
+
+  it('recusa pós-incidente fora de hotfix', () => {
+    escrever('negocio.md', NEGOCIO);
+    escrever('tecnico.md', TECNICO);
+    escrever('qa.md', qa('Inicial', ct('CT01', 'RN01') + ct('CT02', 'RN02')));
+    const { erros } = validar(raiz, { tipo: 'bugfix', fase: 'pos-incidente' });
+    assert.ok(erros.some((e) => e.startsWith('a fase pós-incidente só existe para hotfix')));
   });
 
   it('campo de modelo é aviso na inicial e erro na final', () => {

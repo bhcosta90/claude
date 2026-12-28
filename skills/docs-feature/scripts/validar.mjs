@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // Confere a consistência dos documentos de docs-bhcosta90/<branch>/.
 //
-//   node validar.mjs <pasta> [--fase inicial|final]
+//   node validar.mjs <pasta> [--fase inicial|final|pos-incidente] [--tipo feature|bugfix|hotfix]
 //
 // Sem --fase, a fase vem do campo **Versão** do qa.md da raiz (Final → final; senão inicial).
+// Sem --tipo, o tipo vem do campo **Tipo** dos documentos ou do caminho (…/hotfix/…, …/bugfix/…).
 // Sai com código 1 se houver erro. Avisos não falham.
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { basename, join, relative } from 'node:path';
+import { basename, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const IMAGEM = /[\w./-]+\.(?:png|jpe?g|gif|webp)\b/gi;
@@ -153,26 +154,79 @@ export function faseDoQa(raiz) {
   return /^final\b/i.test(versao) ? 'final' : 'inicial';
 }
 
-export function validar(raiz, { fase } = {}) {
+export const FASES = ['inicial', 'final', 'pos-incidente'];
+export const TIPOS = ['feature', 'bugfix', 'hotfix'];
+
+/** Tipo pelo campo **Tipo** (negocio, rdm, qa) ou, sem ele, pelo caminho da pasta. */
+export function tipoDaPasta(raiz) {
+  for (const f of ['negocio.md', 'rdm.md', 'qa.md']) {
+    const caminho = join(raiz, f);
+    if (!existsSync(caminho)) continue;
+    const valor = campo(semComentarios(readFileSync(caminho, 'utf8')), 'Tipo') ?? '';
+    if (valor.includes('|')) continue; // ainda é o texto do modelo
+    const m = /\b(feature|bugfix|hotfix)\b/i.exec(valor);
+    if (m) return m[1].toLowerCase();
+  }
+  const partes = resolve(raiz).split(sep);
+  return TIPOS.find((t) => partes.includes(t)) ?? 'feature';
+}
+
+/** Documentos obrigatórios por tipo e fase: [raiz, pasta de outro repositório]. */
+export function obrigatorios(tipo, fase) {
+  const entrega = ['rdm.md', 'pr.md'];
+  if (tipo === 'hotfix') {
+    if (fase === 'inicial') return [['qa.md'], []];
+    if (fase === 'final') return [['qa.md', ...entrega], entrega];
+  }
+  const base = ['negocio.md', 'tecnico.md', 'qa.md'];
+  return fase === 'inicial' ? [base, ['tecnico.md']] : [[...base, ...entrega], ['tecnico.md', ...entrega]];
+}
+
+/** Texto de uma seção (sem comentários e sem campos "- **X**:" vazios), até o próximo título de mesmo nível ou acima. */
+export function conteudoDaSecao(texto, nome) {
+  const limpo = semComentarios(texto);
+  const linhas = limpo.split('\n');
+  const ts = titulos(limpo);
+  const i = ts.findIndex((t) => t.texto.toLowerCase().startsWith(nome.toLowerCase()));
+  if (i === -1) return null;
+  const fim = ts.slice(i + 1).find((o) => o.nivel <= ts[i].nivel);
+  return linhas
+    .slice(ts[i].n, fim ? fim.n - 1 : linhas.length)
+    .filter((l) => !/^\s*[-*]\s+\*\*[^*]+\*\*:?\s*$/.test(l))
+    .join('\n')
+    .trim();
+}
+
+export function validar(raiz, { fase, tipo } = {}) {
   const erros = [];
   const avisos = [];
   const rel = (p) => relative(raiz, p) || '.';
-  fase ??= faseDoQa(raiz);
-  const final = fase === 'final';
 
   if (!existsSync(raiz) || !statSync(raiz).isDirectory()) {
-    return { fase, erros: [`pasta não encontrada: ${raiz}`], avisos };
+    return { fase, tipo, erros: [`pasta não encontrada: ${raiz}`], avisos };
   }
 
-  // negocio.md: única fonte das RNs
+  fase ??= faseDoQa(raiz);
+  tipo ??= tipoDaPasta(raiz);
+  // Nas fases final e pós-incidente, o que estava pendente vira erro.
+  const final = fase !== 'inicial';
+  if (fase === 'pos-incidente' && tipo !== 'hotfix') {
+    erros.push(`a fase pós-incidente só existe para hotfix (tipo detectado: ${tipo})`);
+  }
+  const [obrigRaiz, obrigRepo] = obrigatorios(tipo, fase);
+
+  // negocio.md: única fonte das RNs. Hotfix só o cria no pós-incidente; sem ele, as RNs não são conferidas.
   const negocioPath = join(raiz, 'negocio.md');
-  let rns = { ativas: new Set(), removidas: new Set(), todas: new Set(), repetidas: [] };
+  let rns = null;
   if (existsSync(negocioPath)) {
-    rns = regrasDefinidas(readFileSync(negocioPath, 'utf8'));
+    const negocio = readFileSync(negocioPath, 'utf8');
+    rns = regrasDefinidas(negocio);
     if (rns.todas.size === 0) erros.push('negocio.md: nenhuma regra **RNxx** definida');
     for (const rn of rns.repetidas) erros.push(`negocio.md: ${rn} definida mais de uma vez`);
-  } else {
-    erros.push('negocio.md: não existe');
+    if (fase === 'pos-incidente') {
+      const pos = conteudoDaSecao(negocio, 'Pós-incidente');
+      if (!pos || /^não se aplica/i.test(pos)) erros.push('negocio.md: seção Pós-incidente não preenchida');
+    }
   }
 
   const pastas = [raiz, ...subpastasDeRepositorio(raiz)];
@@ -186,11 +240,7 @@ export function validar(raiz, { fase } = {}) {
       erros.push(`${nome('negocio.md')}: não crie negocio.md em pasta de repositório; as RNs ficam só no da raiz`);
     }
 
-    const obrigatorios = ehRaiz
-      ? ['negocio.md', 'tecnico.md', 'qa.md', ...(final ? ['rdm.md', 'pr.md'] : [])]
-      : ['tecnico.md', ...(final ? ['rdm.md', 'pr.md'] : [])];
-    for (const f of obrigatorios) {
-      if (f === 'negocio.md') continue; // já conferido
+    for (const f of ehRaiz ? obrigRaiz : obrigRepo) {
       if (!existsSync(join(pasta, f))) (ehRaiz ? erros : avisos).push(`${nome(f)}: não existe`);
     }
 
@@ -201,7 +251,7 @@ export function validar(raiz, { fase } = {}) {
       const texto = readFileSync(arquivo, 'utf8');
       const limpo = semComentarios(texto);
 
-      if (basename(arquivo) !== 'negocio.md') {
+      if (rns && basename(arquivo) !== 'negocio.md') {
         for (const rn of regrasCitadas(texto)) {
           if (!rns.todas.has(rn)) erros.push(`${r}: cita ${rn}, que não existe no negocio.md`);
         }
@@ -231,7 +281,7 @@ export function validar(raiz, { fase } = {}) {
         vistos.add(ct.id);
 
         const citadas = regrasCitadas(ct.corpo);
-        if (citadas.size === 0) avisos.push(`${r} › ${ct.id}: não cita nenhuma RN`);
+        if (rns && citadas.size === 0) avisos.push(`${r} › ${ct.id}: não cita nenhuma RN`);
         for (const rn of citadas) cobertas.add(rn);
 
         if (!/\b(Dado|Quando|Então)\b/.test(ct.corpo)) {
@@ -273,33 +323,41 @@ export function validar(raiz, { fase } = {}) {
     }
   }
 
-  for (const rn of rns.ativas) {
+  for (const rn of rns?.ativas ?? []) {
     if (!cobertas.has(rn)) erros.push(`${rn}: nenhum CT cobre esta regra`);
   }
 
-  return { fase, erros, avisos };
+  return { fase, tipo, erros, avisos };
 }
 
 function principal(argv) {
   const args = argv.slice(2);
-  const i = args.indexOf('--fase');
-  let fase;
-  if (i !== -1) {
-    fase = args[i + 1];
+  const opcao = (nome, validos) => {
+    const i = args.indexOf(nome);
+    if (i === -1) return undefined;
+    const valor = args[i + 1];
     args.splice(i, 2);
-    if (!['inicial', 'final'].includes(fase)) {
-      console.error('Use --fase inicial ou --fase final');
-      return 2;
-    }
+    if (!validos.includes(valor)) throw new Error(`Use ${nome} ${validos.join('|')}`);
+    return valor;
+  };
+  let fase;
+  let tipo;
+  try {
+    fase = opcao('--fase', FASES);
+    tipo = opcao('--tipo', TIPOS);
+  } catch (e) {
+    console.error(e.message);
+    return 2;
   }
   const [pasta] = args;
   if (!pasta) {
-    console.error('Uso: node validar.mjs <docs-bhcosta90/<branch>> [--fase inicial|final]');
+    console.error('Uso: node validar.mjs <docs-bhcosta90/<branch>> [--fase inicial|final|pos-incidente] [--tipo feature|bugfix|hotfix]');
     return 2;
   }
 
-  const { fase: usada, erros, avisos } = validar(pasta, { fase });
-  console.log(`${pasta} (fase ${usada})`);
+  const r = validar(pasta, { fase, tipo });
+  const { erros, avisos } = r;
+  console.log(`${pasta} (${r.tipo ?? '?'}, fase ${r.fase ?? '?'})`);
   if (erros.length) console.log(`\nErros (${erros.length}):\n${erros.map((e) => `  - ${e}`).join('\n')}`);
   if (avisos.length) console.log(`\nAvisos (${avisos.length}):\n${avisos.map((a) => `  - ${a}`).join('\n')}`);
   if (!erros.length && !avisos.length) console.log('Tudo certo.');

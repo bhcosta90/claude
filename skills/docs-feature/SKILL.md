@@ -1,6 +1,6 @@
 ---
 name: docs-feature
-description: Gera, atualiza e valida a documentação de um card (negocio.md, tecnico.md, qa.md, rdm.md, pr.md e pastas de outros repositórios) em docs-bhcosta90/<branch-ativa>/, com critérios de aceite e casos de teste em BDD (Gherkin), e define o prefixo da branch (feature/, bugfix/ ou hotfix/) pelo Tipo do card no monday. Use SEMPRE ao concluir um brainstorming de implementação nova e SEMPRE ao concluir a implementação (para finalizar o qa.md e gerar o rdm.md e o pr.md), ou quando pedirem para criar, atualizar, revisar ou validar a documentação, o roteiro de QA, a RDM ou o PR de uma feature ou correção.
+description: Gera, atualiza e valida a documentação de um card (negocio.md, tecnico.md, qa.md, rdm.md, pr.md e pastas de outros repositórios) em docs-bhcosta90/<branch-ativa>/, com critérios de aceite e casos de teste em BDD (Gherkin), e define o prefixo da branch (feature/, bugfix/ ou hotfix/) pelo Tipo do card no monday. Define o fluxo de cada tipo (feature com brainstorming; bugfix e hotfix começando pela causa raiz; hotfix com pós-incidente). Use SEMPRE ao concluir um brainstorming de feature, ao achar a causa raiz de um bugfix ou hotfix, ao concluir a implementação (para finalizar o qa.md e gerar o rdm.md e o pr.md) e depois do deploy de um hotfix (pós-incidente), ou quando pedirem para criar, atualizar, revisar ou validar a documentação, o roteiro de QA, a RDM ou o PR de uma feature ou correção.
 ---
 
 # Documentação do card
@@ -51,37 +51,89 @@ O comportamento é descrito em cenários, e tudo deriva deles:
   Prefira esse fluxo ao TDD de teste unitário primeiro; o teste unitário entra depois, para detalhar
   uma regra que o cenário não alcança.
 
-## Fase 1: ao concluir o brainstorming
+## Fluxo por tipo
 
-1. **Tipo e branch**: siga `references/tipo-e-branch.md`.
-2. **`negocio.md`** (`templates/negocio.md`): contexto, escopo, RNs e cenários.
-3. **`tecnico.md`** (`templates/tecnico.md`): solução, decisões D01… e a tabela cenário → teste.
-4. **`qa.md`** (`templates/qa.md`), com **Versão: Inicial**. O que depende do código fica
+O tipo (ver `references/tipo-e-branch.md`) muda o processo. Feature evita construir a coisa errada;
+bugfix corrige na causa; hotfix para o dano em produção, rápido e com segurança.
+
+| | Feature | Bugfix | Hotfix |
+|---|---|---|---|
+| Começa por | Brainstorming | Reproduzir e achar a causa raiz | Reproduzir e conter |
+| Teste | Cenários → testes → código | Cenário do bug falhando antes da correção | O mesmo, só o caso do bug |
+| Tamanho da mudança | O que o escopo pede | A correção da causa, sem refatoração junto | A menor que resolve; o resto vira débito |
+| Antes do deploy | Todos os documentos | Todos, com `negocio.md` curto | `qa.md`, `rdm.md` e `pr.md` |
+| Depois do deploy | — | — | Pós-incidente (fase 3) |
+
+Para achar a causa raiz em bugfix e hotfix, use a skill `systematic-debugging`. Não corrija antes de
+reproduzir.
+
+## Fase 1
+
+Comum a todos: decida o tipo e a branch com `references/tipo-e-branch.md`. No fim, valide com
+`node $D/scripts/validar.mjs docs-bhcosta90/<branch> --fase inicial`, corrija todos os erros e, nos
+avisos, corrija ou explique na resposta por que ficam.
+
+### Feature: ao concluir o brainstorming
+
+1. **`negocio.md`** (`templates/negocio.md`): contexto, escopo, RNs e cenários.
+2. **`tecnico.md`** (`templates/tecnico.md`): solução, decisões D01… e a tabela cenário → teste.
+3. **`qa.md`** (`templates/qa.md`), com **Versão: Inicial**. O que depende do código fica
    `A definir após implementação`.
-5. **Outros repositórios**: `<repo>/tecnico.md` (`templates/tecnico-repo.md`) com Status
+4. **Outros repositórios**: `<repo>/tecnico.md` (`templates/tecnico-repo.md`) com Status
    `Pendente`, e `<repo>/qa.md` se o repositório tem testes próprios.
-6. **Validar**: `node $D/scripts/validar.mjs docs-bhcosta90/<branch> --fase inicial`. Corrija todos
-   os erros. Avisos: corrija ou explique na resposta por que ficam.
 
 O brainstorming só está concluído quando esses documentos existirem e a validação não tiver erros.
 
-## Fase 2: ao concluir a implementação
+### Bugfix: ao achar a causa raiz, antes de corrigir
 
-1. **`negocio.md` e `tecnico.md`**: atualize o que divergiu do plano (escopo, decisões, caminhos
-   reais, testes criados).
+Sem brainstorming, a menos que a correção exija uma decisão de design.
+
+1. **`negocio.md` curto**: em **Contexto e problema**, o comportamento atual, o esperado e como
+   reproduzir; a RN afetada (nova ou já existente) e o cenário do bug. O resto é
+   `Não se aplica: <motivo>`.
+2. **`tecnico.md`**: **Causa raiz** e a correção planejada.
+3. **`qa.md`** com **Versão: Inicial**: um CT que reproduz o bug e CTs de regressão do que fica em
+   volta.
+4. **Teste**: escreva o teste do cenário do bug e veja ele falhar antes de corrigir.
+
+### Hotfix: ao reproduzir o erro
+
+Sem brainstorming. A pressa não dispensa três coisas: o teste que reproduz o erro, a menor mudança
+possível e a RDM com plano de rollback.
+
+1. **`qa.md`** com **Versão: Inicial**: o CT que reproduz o erro e o checklist de smoke test.
+   `negocio.md` e `tecnico.md` ficam para a fase 3.
+2. **Teste**: escreva o teste do erro e veja ele falhar antes de corrigir.
+3. **Escopo**: o que você notar fora do erro não entra. Anote para o pós-incidente.
+
+## Fase 2: ao concluir a implementação (todos os tipos)
+
+1. **`negocio.md` e `tecnico.md`**, se existirem: atualize o que divergiu do plano (escopo,
+   decisões, caminhos reais, testes criados).
 2. **`qa.md` final**: **Versão: Final**, passos com o que foi construído, nada mais
    `A definir após implementação`. Em cada CT, preencha **Status** (`Passou`, `Falhou` ou
    `Não executado`) e **Evidência** (teste automatizado, consulta ou print). CT que falhou é bug:
    corrija e rode de novo, ou avise o usuário. Nunca marque `Passou` sem ter conferido.
 3. **`rdm.md`** e **`pr.md`** (`templates/rdm.md`, `templates/pr.md`), na raiz e em cada pasta de
-   repositório. O `rdm.md` descreve o que **de fato** foi feito, nunca o planejado.
+   repositório. O `rdm.md` descreve o que **de fato** foi feito, nunca o planejado. Em hotfix, a
+   janela é imediata e o critério de rollback precisa ser objetivo.
 4. **Outros repositórios**: quando a alteração foi aplicada, `<repo>/tecnico.md` passa a Status
    `Aplicado`, com **Alterações realizadas** preenchida.
 5. **Prints (opcional)**: só quando o usuário pedir ou quando já existirem. Para tirá-los, use a
    skill `prints-medreview`. Salve em `prints/` (ou `<repo>/prints/`) como `ct<nn>-<slug>.png`,
    cite o caminho relativo na **Evidência** do CT e no `rdm.md`. Confira cada imagem antes de citar.
-6. **Validar**: `node $D/scripts/validar.mjs docs-bhcosta90/<branch> --fase final`, com o mesmo
-   critério da fase 1.
+6. **Validar**: `--fase final`, com o mesmo critério da fase 1.
+
+## Fase 3: pós-incidente (só hotfix, depois do deploy)
+
+Quando a produção estiver estável:
+
+1. **`negocio.md`** (`templates/negocio.md`): o problema do ponto de vista de quem usa, a RN afetada,
+   o cenário do erro e a seção **Pós-incidente** preenchida.
+2. **`tecnico.md`**: **Causa raiz** e a correção aplicada. Se o hotfix foi paliativo, diga em
+   **Débitos técnicos e pendências** o que falta e sugira um card de bugfix para a correção
+   definitiva.
+3. **Validar**: `--fase pos-incidente`.
 
 ## Specs e planos de outras skills
 
@@ -98,10 +150,13 @@ Outras skills podem querer gravar o próprio documento (ex.: a superpowers grava
 
 `scripts/validar.mjs` confere o que é mecânico; a revisão do conteúdo continua sendo sua.
 
-- **Erros**: `negocio.md` ausente ou fora da raiz; RN repetida; RN citada que não existe; RN ativa
-  sem CT nem linha na matriz; CT repetido; matriz citando CT inexistente. Na fase final, também:
-  `rdm.md`/`pr.md` ausentes, `A definir após implementação`, campo do modelo não preenchido, CT sem
-  Status ou Evidência, e print citado que não existe.
+- **Tipo**: vem do campo **Tipo** dos documentos ou do caminho (`hotfix/…`, `bugfix/…`); passe
+  `--tipo` para forçar. Os documentos obrigatórios dependem do tipo e da fase, como nas seções acima.
+- **Erros**: documento obrigatório ausente; `negocio.md` fora da raiz; RN repetida; RN citada que
+  não existe; RN ativa sem CT nem linha na matriz; CT repetido; matriz citando CT inexistente. Nas
+  fases final e pós-incidente, também: `A definir após implementação`, campo do modelo não
+  preenchido, CT sem Status ou Evidência, print citado que não existe e, no pós-incidente, a seção
+  **Pós-incidente** vazia.
 - **Avisos**: seção vazia, CT sem RN, CT fora do formato BDD, matriz que contradiz o CT, print sem
   referência, CT que falhou ou não foi executado.
 
