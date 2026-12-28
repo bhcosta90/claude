@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Separa as alterações pendentes do repositório em commits por contexto (cada mudança lógica no seu commit, com os testes junto do código que testam), escreve as mensagens no padrão "<id-da-tarefa>: tipo(escopo): descrição em inglês", mostra o plano e só commita depois do OK. Use SEMPRE que pedirem para commitar, "faz o commit", "commita isso", "separa em commits", "commit por contexto", "organiza os commits", "quebra em commits menores", ou quando o trabalho terminou e o usuário quer registrar as mudanças no git, mesmo sem citar a skill. Não use para revisar código, abrir PR ou fazer merge.
+description: Separa as alterações pendentes do repositório em commits por contexto (cada mudança lógica no seu commit, com os testes junto do código que testam), escreve as mensagens no padrão "<id-da-tarefa>: tipo(escopo): descrição em inglês", mostra o plano e, depois do OK, commita e faz push da branch. Não abre PR. Use SEMPRE que pedirem para commitar, "faz o commit", "commita isso", "separa em commits", "commit por contexto", "organiza os commits", "quebra em commits menores", ou quando o trabalho terminou e o usuário quer registrar as mudanças no git, mesmo sem citar a skill. Se o pedido também incluir PR ("abre o PR", "commita e abre os PRs"), use a skill commit-pr no lugar desta. Não use para revisar código ou fazer merge.
 ---
 
 # Commit por contexto
@@ -111,7 +111,7 @@ Fora dos commits:
    - pnpm-lock.yaml — projeto não usa pnpm
 ```
 
-Inclua o corpo das mensagens que tiverem corpo. Termine perguntando se pode commitar assim. Ajuste o plano com o que a pessoa disser e mostre de novo se a mudança for grande.
+Inclua o corpo das mensagens que tiverem corpo e termine perguntando se pode commitar e fazer push assim. Um único OK vale para os dois. Ajuste o plano com o que a pessoa disser e mostre de novo se a mudança for grande.
 
 ## 6. Commitar
 
@@ -130,12 +130,20 @@ EOF
 - Não reescreva commits que já existiam (`--amend`, rebase) a menos que peçam.
 - Ao final, `git status --porcelain` deve mostrar só o que foi deixado de fora de propósito. Se sobrou algo que estava no plano, investigue antes de encerrar.
 
-## 7. Fechar
+## 7. Push
 
-Mostre `git log --oneline` com os commits novos, a lista do que ficou de fora e pergunte se deve fazer push.
-
-Se a pessoa quiser push:
+Depois dos commits:
 
 - `git push -u origin <branch>` se a branch ainda não tem upstream, senão `git push`;
-- nunca `--force`; se o push for rejeitado, mostre o motivo e pergunte;
+- nunca `--force`; se o push for rejeitado, mostre o motivo e pare;
 - nunca faça push em `main`, `master` ou `develop`, nem se a branch atual for uma delas.
+
+## 8. Fechar
+
+Mostre:
+
+- `git log --oneline` com os commits novos;
+- o que ficou de fora dos commits;
+- o resultado do push (branch e remoto).
+
+Esta skill **não abre PR**. Se a pessoa quiser os PRs, isso é a skill `commit-pr`: mencione em uma linha que ela existe, sem executar.
