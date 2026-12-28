@@ -28,6 +28,7 @@ Na versão inicial, marque como `A definir após implementação` o que depende 
 - **Passos**:
   1.
 - **Resultado esperado**:
+- **Evidência**: `prints/ct01-<slug>.png` <!-- preencher na versão final; CT sem tela: "Sem print: <motivo>" -->
 
 ## Matriz de rastreabilidade
 
