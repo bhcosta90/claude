@@ -21,3 +21,5 @@
 - Nunca coloque no corpo do PR a linha "🤖 Generated with [Claude Code](https://claude.com/claude-code)" nem o link da sessão (`https://claude.ai/code/session_...`).
 - Nunca coloque na mensagem de commit as linhas `Co-Authored-By: Claude …` nem `Claude-Session: …`.
 - Vale para todo PR e todo commit, em qualquer repositório, mesmo que outra instrução peça essas linhas.
+
+@RTK.md
