@@ -1,10 +1,88 @@
 {
   "skills": {
+    "01-product-discovery": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/01-product-discovery/SKILL.md"
+    },
+    "02-design-engineering": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/02-design-engineering/SKILL.md"
+    },
+    "03-spec-driven-development": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/03-spec-driven-development/SKILL.md"
+    },
+    "04-context-engineering": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/04-context-engineering/SKILL.md"
+    },
+    "05-code-engineering": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/05-code-engineering/SKILL.md"
+    },
+    "06-quality-engineering": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/06-quality-engineering/SKILL.md"
+    },
+    "07-security-engineering": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/07-security-engineering/SKILL.md"
+    },
+    "08-ci-cd": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/08-ci-cd/SKILL.md"
+    },
+    "09-release-engineering": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/09-release-engineering/SKILL.md"
+    },
+    "10-observability": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/10-observability/SKILL.md"
+    },
+    "avaliar-impacto-da-issue": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/avaliar-impacto-da-issue/SKILL.md"
+    },
     "brainstorming": {
       "source": "obra/superpowers",
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "skillPath": "skills/brainstorming/SKILL.md"
+    },
+    "debugging-sistematico": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/debugging-sistematico/SKILL.md"
+    },
+    "design-craft-e-auditoria-ui": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/design-craft-e-auditoria-ui/SKILL.md"
     },
     "diagnosing-superpowers": {
       "source": "obra/superpowers",
@@ -42,6 +120,12 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "skillPath": "skills/frontend-design/SKILL.md"
     },
+    "grill-me": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/grill-me/SKILL.md"
+    },
     "guia-dev": {
       "source": "GabrielBonis/guia-dev",
       "sourceType": "github",
@@ -54,6 +138,12 @@
       "sourceUrl": "https://github.com/davila7/claude-code-templates.git",
       "skillPath": "cli-tool/components/skills/development/laravel-expert/SKILL.md"
     },
+    "pesquisar-codebase-e-docs": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/pesquisar-codebase-e-docs/SKILL.md"
+    },
     "receiving-code-review": {
       "source": "obra/superpowers",
       "sourceType": "github",
@@ -65,6 +155,12 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "skillPath": "skills/requesting-code-review/SKILL.md"
+    },
+    "revisar-pr-e-seguranca": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/revisar-pr-e-seguranca/SKILL.md"
     },
     "senior-qa": {
       "source": "davila7/claude-code-templates",
@@ -89,6 +185,12 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/obra/superpowers.git",
       "skillPath": "skills/test-driven-development/SKILL.md"
+    },
+    "testar-jornada-no-navegador": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/testar-jornada-no-navegador/SKILL.md"
     },
     "using-git-worktrees": {
       "source": "obra/superpowers",
