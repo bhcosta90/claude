@@ -7,7 +7,8 @@ description: Gera, atualiza e valida a documentação de um card (negocio.md, te
 
 Gera os documentos de um card em dois momentos: ao final do brainstorming e ao final da implementação.
 Os modelos ficam em `templates/` e são a única fonte do formato: leia o modelo antes de escrever cada
-documento. Nesta skill, `D=~/.claude/skills/docs-feature`.
+documento. Nesta skill, `D=~/.claude/skills/docs-feature`. O `fluxo.md` tem o fluxograma para
+quem lê: ao mudar o fluxo aqui, atualize-o no mesmo commit.
 
 ## Onde ficam
 
