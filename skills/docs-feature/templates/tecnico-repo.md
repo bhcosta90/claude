@@ -1,12 +1,14 @@
-# <Nome da feature>: impacto em <nome-do-repositorio>
+# <id-do-card> <nome da feature>: impacto em <nome-do-repositorio>
 
+- **Card**: <link do monday>
 - **Repositório**: <nome, URL ou caminho local>
-- **Branch de referência**: <branch>
-- **Status**: Pendente <!-- Pendente (só planejado) | Aplicado (já alterado após aprovação) -->
+- **Branch**: `<branch>`
+- **Status**: Pendente | Aplicado <!-- Pendente: só planejado. Aplicado: alterado depois da aprovação -->
+- **Atualizado em**: AAAA-MM-DD
 
 ## Motivo
 
-<!-- Por que este repo precisa mudar e quais RNxx (do negocio.md da raiz) motivam a mudança -->
+<!-- Por que este repositório precisa mudar e quais RNs (do negocio.md da raiz) motivam a mudança -->
 
 ## Dependências e ordem de deploy
 
@@ -16,35 +18,14 @@
 
 <!-- Breaking changes, versionamento de API, retrocompatibilidade -->
 
-<!-- A partir daqui, as mesmas seções do tecnico.md da raiz -->
+## Solução neste repositório
 
-## Visão geral da solução
-
-## Componentes afetados
-
-## Modelo de dados
-
-## Contratos de API
-
-## Integrações externas e eventos
-
-## Regras de negócio → implementação
-
-| RN | Onde é tratada |
-|---|---|
-
-## Segurança e permissões
-
-## Performance e escalabilidade
-
-## Observabilidade
-
-## Estratégia de testes automatizados
-
-## Plano de rollout e rollback
-
-## Débitos técnicos e pendências
+<!--
+Use as seções do templates/tecnico.md que se aplicam a este repositório
+(decisões, componentes, modelo de dados, contratos, RN → implementação, testes, rollout).
+Não repita o que já está no tecnico.md da raiz: referencie.
+-->
 
 ## Alterações realizadas
 
-<!-- Preencher quando o Status virar Aplicado: branch criada neste repo, commits/PR, arquivos efetivamente modificados e desvios em relação ao planejado -->
+<!-- Preencha quando o Status virar Aplicado: commits/PR, arquivos modificados e desvios em relação ao planejado -->

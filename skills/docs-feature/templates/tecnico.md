@@ -1,21 +1,29 @@
-# <Nome da feature>: documentação técnica
+# <id-do-card> <nome da feature>: documentação técnica
+
+- **Card**: <link do monday>
+- **Branch**: `<branch>`
+- **Atualizado em**: AAAA-MM-DD
 
 ## Visão geral da solução
 
-### Decisões de arquitetura
+## Decisões
 
-### Alternativas descartadas
+<!-- Uma subseção por decisão relevante, no formato ADR curto. -->
 
-| Alternativa | Motivo do descarte |
-|---|---|
+### D01: <decisão em uma frase>
+
+- **Contexto**: <o que forçou a decisão>
+- **Decisão**: <o que foi escolhido>
+- **Alternativas descartadas**: <alternativa: motivo>
+- **Consequências**: <o que fica mais fácil, mais difícil ou fica como débito>
 
 ## Componentes afetados
 
-<!-- Arquivos, módulos, serviços, com caminhos reais do código -->
+<!-- Arquivos, módulos e serviços, com caminhos reais do código -->
 
 ## Modelo de dados
 
-<!-- Tabelas/campos novos ou alterados, migrations -->
+<!-- Tabelas e campos novos ou alterados, migrations -->
 
 ## Contratos de API
 
@@ -29,7 +37,7 @@
 
 | RN | Onde é tratada |
 |---|---|
-| RN01 | |
+| RN01 | `<caminho/do/arquivo>` |
 
 ## Segurança e permissões
 
@@ -39,9 +47,17 @@
 
 <!-- Logs, métricas, alertas -->
 
-## Estratégia de testes automatizados
+## Estratégia de testes automatizados (BDD)
 
-<!-- Unitários, integração, e2e -->
+<!--
+Os testes nascem dos cenários do negocio.md, antes do código (de fora para dentro):
+o teste tem o nome do cenário e a estrutura Dado / Quando / Então (arrange / act / assert).
+Diga a camada de cada um (feature/integração, unitário, e2e).
+-->
+
+| Cenário (negocio.md) | RN | Teste | Camada |
+|---|---|---|---|
+| <título do cenário> | RN01 | `<caminho/do/teste>` › `<nome do teste>` | Feature |
 
 ## Plano de rollout e rollback
 

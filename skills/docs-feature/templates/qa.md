@@ -1,6 +1,9 @@
-# <Nome da feature>: roteiro de QA
+# <id-do-card> <nome da feature>: roteiro de QA
 
-- **Versão**: Inicial <!-- Inicial (brainstorming) | Final (após a implementação) -->
+- **Card**: <link do monday>
+- **Branch**: `<branch>`
+- **Versão**: Inicial | Final <!-- Inicial: brainstorming. Final: após a implementação -->
+- **Atualizado em**: AAAA-MM-DD
 
 ## Pré-requisitos
 
@@ -12,31 +15,41 @@
 ## Casos de teste
 
 <!--
-Cobertura obrigatória: caminho feliz; cenários negativos e mensagens de erro;
+Cobertura: caminho feliz; cenários negativos e mensagens de erro;
 casos de borda (valores limite, campos vazios, caracteres especiais, volume alto);
 permissões (cada perfil); regressão de funcionalidades vizinhas;
 plataformas (web/mobile/navegadores), quando aplicável.
-Na versão inicial, marque como `A definir após implementação` o que depende do código.
+Bugfix e hotfix: um CT reproduz o erro original.
+Cada CT é um cenário BDD. Todo cenário do negocio.md vira pelo menos um CT; os CTs extras
+(borda, permissão, regressão) seguem o mesmo formato.
+Na versão inicial, o cenário descreve o comportamento e marca como `A definir após implementação`
+o que depende do código. Na final, os passos citam as telas, botões e mensagens reais.
 -->
 
-### CT01: <título>
+### CT01: <título do cenário>
 
-- **Objetivo**:
 - **Regra de negócio coberta**: RN01
 - **Prioridade**: Alta | Média | Baixa
-- **Pré-condições**:
-- **Passos**:
-  1.
-- **Resultado esperado**:
-- **Evidência**: `prints/ct01-<slug>.png` <!-- preencher na versão final; CT sem tela: "Sem print: <motivo>" -->
+
+```gherkin
+Cenário: <título do cenário>
+  Dado <pré-condição: perfil, dados, flags>
+  E <mais contexto, se precisar>
+  Quando <ação de quem usa>
+  Então <resultado observável>
+  E <mais um resultado, se precisar>
+```
+
+- **Status**: Não executado | Passou | Falhou <!-- versão final -->
+- **Evidência**: <!-- versão final: teste automatizado, consulta ou `prints/<arquivo>.png`, se houver print -->
 
 ## Matriz de rastreabilidade
+
+<!-- Toda RN do negocio.md precisa de pelo menos um CT -->
 
 | RN | Casos de teste |
 |---|---|
 | RN01 | CT01 |
-
-<!-- Toda RN precisa de pelo menos um CT -->
 
 ## Checklist de smoke test pós-deploy
 
