@@ -18,6 +18,12 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "skillPath": "skills/frontend-design/SKILL.md"
     },
+    "guia-dev": {
+      "source": "GabrielBonis/guia-dev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GabrielBonis/guia-dev.git",
+      "skillPath": "skills/guia-dev/SKILL.md"
+    },
     "laravel-expert": {
       "source": "davila7/claude-code-templates",
       "sourceType": "github",
