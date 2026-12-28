@@ -1,4 +1,4 @@
-# Fluxo da skill docs-feature
+# Fluxo da skill fluxo-tarefa
 
 Fluxograma para quem lê; a fonte das regras é o `SKILL.md`. Ao mudar o fluxo lá, atualize este
 diagrama no mesmo commit.

@@ -1,5 +1,5 @@
 ---
-name: docs-feature
+name: fluxo-tarefa
 description: Gera, atualiza e valida a documentação de um card (negocio.md, tecnico.md, qa.md, rdm.md, pr.md e pastas de outros repositórios) em docs-bhcosta90/<branch-ativa>/, com critérios de aceite e casos de teste em BDD (Gherkin), e define o prefixo da branch (feature/, bugfix/ ou hotfix/) pelo tipo do card (monday, Jira, GitHub ou Azure DevOps). Define o fluxo de cada tipo (feature com brainstorming; bugfix e hotfix começando pela causa raiz; hotfix com pós-incidente). Use SEMPRE ao concluir um brainstorming de feature, ao achar a causa raiz de um bugfix ou hotfix, ao concluir a implementação (para finalizar o qa.md e gerar o rdm.md e o pr.md) e depois do deploy de um hotfix (pós-incidente), ou quando pedirem para criar, atualizar, revisar ou validar a documentação, o roteiro de QA, a RDM ou o PR de uma feature ou correção.
 ---
 
@@ -7,7 +7,7 @@ description: Gera, atualiza e valida a documentação de um card (negocio.md, te
 
 Gera os documentos de um card em dois momentos: ao final do brainstorming e ao final da implementação.
 Os modelos ficam em `templates/` e são a única fonte do formato: leia o modelo antes de escrever cada
-documento. Nesta skill, `D=~/.claude/skills/docs-feature`. O `fluxo.md` tem o fluxograma para
+documento. Nesta skill, `D=~/.claude/skills/fluxo-tarefa`. O `fluxo.md` tem o fluxograma para
 quem lê: ao mudar o fluxo aqui, atualize-o no mesmo commit.
 
 ## Onde ficam

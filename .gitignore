@@ -11,8 +11,8 @@
 # As de terceiros vêm do skills.lock.json (make skills-install).
 !skills/
 skills/*
-!skills/docs-feature/
-!skills/docs-feature/**
+!skills/fluxo-tarefa/
+!skills/fluxo-tarefa/**
 !skills/commit/
 !skills/commit/**
 !skills/commit-pr/

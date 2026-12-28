@@ -64,7 +64,7 @@ const escrever = (arquivo, texto) => {
 };
 
 beforeEach(() => {
-  raiz = mkdtempSync(join(tmpdir(), 'docs-feature-'));
+  raiz = mkdtempSync(join(tmpdir(), 'fluxo-tarefa-'));
 });
 afterEach(() => rmSync(raiz, { recursive: true, force: true }));
 
