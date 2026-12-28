@@ -40,12 +40,12 @@ SRC ?= davila7/claude-code-templates
 SKILL_NAME = $(notdir $(SKILL))
 
 .DEFAULT_GOAL := help
-.PHONY: help install link-repo skill-add skill-remove skills-install update skills-update skills-sync skills-check status save
+.PHONY: help install link-repo rtk skill-add skill-remove skills-install update skills-update skills-sync skills-check status save
 
 help: ## Lista os comandos disponíveis
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-15s %s\n", $$1, $$2}'
 
-install: link-repo skills-install ## Primeira instalação: liga o ~/.claude ao repo e instala as skills externas
+install: link-repo skills-install rtk ## Primeira instalação: liga o ~/.claude ao repo, instala as skills externas e configura o rtk
 
 link-repo: ## Transforma o ~/.claude em clone do repo sem sobrescrever arquivos locais
 	@if [ -d "$(CLAUDE_DIR)/.git" ]; then \
@@ -60,6 +60,13 @@ link-repo: ## Transforma o ~/.claude em clone do repo sem sobrescrever arquivos 
 		git ls-files --deleted -z | xargs -0 -r git checkout -- && \
 		echo "$(CLAUDE_DIR) ligado a $(REPO) ($(BRANCH))."; \
 		git -C "$(CLAUDE_DIR)" status --short; \
+	fi
+
+rtk: ## Configura o rtk (hook de Bash/Read, RTK.md e @RTK.md no CLAUDE.md), se estiver instalado
+	@if command -v rtk >/dev/null 2>&1; then \
+		rtk init -g --auto-patch; \
+	else \
+		echo "rtk não encontrado: instale o rtk e rode make rtk."; \
 	fi
 
 skill-add: ## Instala uma skill externa e sincroniza (make skill-add [dono/repo] <categoria/nome>)

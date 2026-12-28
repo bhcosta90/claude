@@ -37,6 +37,7 @@ O `make install`:
 
 1. Transforma o `~/.claude` em um clone deste repositório **sem sobrescrever nenhum arquivo local**.
 2. Instala as skills de terceiros listadas no `skills.lock.json`.
+3. Configura o rtk, se estiver instalado: hook que resume a saída dos comandos de Bash e de leitura de arquivos para gastar menos tokens, o `RTK.md` e a linha `@RTK.md` no `CLAUDE.md`. Sem o rtk, só avisa; instale-o e rode `make rtk`.
 
 Se já existia um `CLAUDE.md` (ou outro arquivo versionado) diferente na máquina, ele é mantido e aparece como modificado no `git status`. Para ficar com a versão do repositório:
 
@@ -68,6 +69,7 @@ Depois rode `source ~/.zshrc`. Os exemplos abaixo usam o alias; sem ele, troque 
 | `ccm update` | `git pull` + instala skills novas + atualiza as existentes |
 | `ccm skills-sync` | Registra no repositório as skills instaladas por fora do `skill-add` |
 | `ccm install` | Primeira instalação (ver acima) |
+| `ccm rtk` | Configura o rtk nesta máquina (hook, `RTK.md` e `@RTK.md`) |
 
 Os comandos que fazem commit (`skill-add`, `skill-remove`, `skills-sync` e `save`) enviam **direto para a `main`**.
 
