@@ -158,6 +158,29 @@ describe('validar', () => {
     assert.deepEqual(avisos, []);
   });
 
+  it('monitoramento é opcional, mas precisa bater com o rdm.md', () => {
+    const rdm = (valor) => escrever('rdm.md', `# R\n\n- **Monitoramento**: ${valor}\n`);
+    const doc = (valor) => escrever('monitoramento.md', `# M\n\n- **Ferramenta**: ${valor}\n`);
+    const erros = () => validar(raiz, { tipo: 'hotfix' }).erros;
+    escrever('qa.md', qa('Final', FINAL_CT('CT01', 'RN01'), ''));
+    escrever('pr.md', '# P\n\nok\n');
+
+    rdm('Não');
+    assert.deepEqual(erros(), []);
+    rdm('Sentry');
+    assert.ok(erros().some((e) => e.startsWith('monitoramento.md: não existe')));
+    doc('Sentry');
+    assert.deepEqual(erros(), []);
+    doc('Datadog');
+    assert.ok(erros().some((e) => e.includes('usa datadog')));
+    rdm('Não');
+    assert.ok(erros().some((e) => e.includes('usa datadog')));
+    doc('');
+    assert.ok(erros().some((e) => e.includes('Ferramenta não preenchida')));
+    rdm('Datadog | Sentry | Não');
+    assert.ok(erros().some((e) => e.startsWith('rdm.md: campo do modelo não preenchido')));
+  });
+
   it('avisa print sem referência e CT fora do formato BDD', () => {
     escrever('negocio.md', NEGOCIO);
     escrever('tecnico.md', TECNICO);

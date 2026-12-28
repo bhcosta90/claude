@@ -52,7 +52,7 @@ Hotfix paliativo: diga o que fica para a correção definitiva. Feature: "Não s
 
 ## Observabilidade
 
-<!-- Logs, métricas, alertas -->
+<!-- Logs, métricas, alertas. Se houver monitoramento.md, só referencie -->
 
 ## Estratégia de testes automatizados (BDD)
 

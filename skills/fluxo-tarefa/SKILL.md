@@ -1,6 +1,6 @@
 ---
 name: fluxo-tarefa
-description: Gera, atualiza e valida a documentação de um card (negocio.md, tecnico.md, qa.md, rdm.md, pr.md e pastas de outros repositórios) em docs-bhcosta90/<branch-ativa>/, com critérios de aceite e casos de teste em BDD (Gherkin), e define o prefixo da branch (feature/, bugfix/ ou hotfix/) pelo tipo do card (monday, Jira, GitHub ou Azure DevOps). Define o fluxo de cada tipo (feature com brainstorming; bugfix e hotfix começando pela causa raiz; hotfix com pós-incidente). Use SEMPRE ao concluir um brainstorming de feature, ao achar a causa raiz de um bugfix ou hotfix, ao concluir a implementação (para finalizar o qa.md e gerar o rdm.md e o pr.md) e depois do deploy de um hotfix (pós-incidente), ou quando pedirem para criar, atualizar, revisar ou validar a documentação, o roteiro de QA, a RDM ou o PR de uma feature ou correção.
+description: Gera, atualiza e valida a documentação de um card (negocio.md, tecnico.md, qa.md, rdm.md, pr.md, monitoramento.md opcional para Datadog ou Sentry e pastas de outros repositórios) em docs-bhcosta90/<branch-ativa>/, com critérios de aceite e casos de teste em BDD (Gherkin), e define o prefixo da branch (feature/, bugfix/ ou hotfix/) pelo tipo do card (monday, Jira, GitHub ou Azure DevOps). Define o fluxo de cada tipo (feature com brainstorming; bugfix e hotfix começando pela causa raiz; hotfix com pós-incidente). Use SEMPRE ao concluir um brainstorming de feature, ao achar a causa raiz de um bugfix ou hotfix, ao concluir a implementação (para finalizar o qa.md e gerar o rdm.md, o pr.md e, se o usuário quiser, o monitoramento.md) e depois do deploy de um hotfix (pós-incidente), ou quando pedirem para criar, atualizar, revisar ou validar a documentação, o roteiro de QA, a RDM, o monitoramento ou o PR de uma feature ou correção.
 ---
 
 # Documentação do card
@@ -28,6 +28,7 @@ docs-bhcosta90/feature/13742980384/
 ├── qa.md               ← inclui os testes de ponta a ponta
 ├── rdm.md
 ├── pr.md
+├── monitoramento.md    ← opcional, só na raiz (ver Fase 2)
 ├── prints/             ← opcional (ver Fase 2)
 └── api-pagamentos/     ← uma pasta por outro repositório afetado
     ├── tecnico.md      ← modelo tecnico-repo.md
@@ -115,19 +116,30 @@ possível e a RDM com plano de rollback.
    `A definir após implementação`. Em cada CT, preencha **Status** (`Passou`, `Falhou` ou
    `Não executado`) e **Evidência** (teste automatizado, consulta ou print). CT que falhou é bug:
    corrija e rode de novo, ou avise o usuário. Nunca marque `Passou` sem ter conferido.
-3. **`rdm.md`** e **`pr.md`** (`templates/rdm.md`, `templates/pr.md`), na raiz e em cada pasta de
+3. **Monitoramento (opcional)**: pergunte ao usuário, com a ferramenta `AskUserQuestion`:
+   1. "Quer monitorar esta mudança em produção?" (Sim ou Não).
+   2. Só se sim: "Em qual ferramenta?" (Datadog ou Sentry).
+
+   Não pergunte o que ele já respondeu neste card, e não escolha por ele. Se sim, crie o
+   **`monitoramento.md`** (`templates/monitoramento.md`) na raiz, só com a ferramenta escolhida; ele
+   cobre também os outros repositórios do card. Registre a resposta no campo **Monitoramento** de
+   cada `rdm.md` do card (`Datadog`, `Sentry` ou `Não`). Se faltar instrumentação no código, implemente e
+   teste antes de fechar a fase; em hotfix, use só os sinais que já existem e anote o resto como
+   débito. Não crie monitores na ferramenta sem o usuário pedir: deixe-os como `Pendente`. Nome de
+   serviço, projeto ou canal que você não achar no código, pergunte.
+4. **`rdm.md`** e **`pr.md`** (`templates/rdm.md`, `templates/pr.md`), na raiz e em cada pasta de
    repositório. O `rdm.md` descreve o que **de fato** foi feito, nunca o planejado. Em hotfix, a
    janela é imediata e o critério de rollback precisa ser objetivo.
-4. **Outros repositórios**: quando a alteração foi aplicada, `<repo>/tecnico.md` passa a Status
+5. **Outros repositórios**: quando a alteração foi aplicada, `<repo>/tecnico.md` passa a Status
    `Aplicado`, com **Alterações realizadas** preenchida.
-5. **Prints (opcional)**: só quando o usuário pedir ou quando já existirem. Para tirá-los, use a
+6. **Prints (opcional)**: só quando o usuário pedir ou quando já existirem. Para tirá-los, use a
    skill `prints-medreview`. Salve em `prints/` (ou `<repo>/prints/`) como `ct<nn>-<slug>.png`,
    cite o caminho relativo na **Evidência** do CT e no `rdm.md`. Confira cada imagem antes de citar.
-6. **Validar**: `--fase final`, com o mesmo critério da fase 1.
+7. **Validar**: `--fase final`, com o mesmo critério da fase 1.
 
 ## Fase 3: pós-incidente (só hotfix, depois do deploy)
 
-Quando a produção estiver estável:
+Quando a produção estiver estável (se houver `monitoramento.md`, confira os sinais dele e atualize-o):
 
 1. **`negocio.md`** (`templates/negocio.md`): o problema do ponto de vista de quem usa, a RN afetada,
    o cenário do erro e a seção **Pós-incidente** preenchida.
@@ -156,7 +168,8 @@ Outras skills podem querer gravar o próprio documento (ex.: a superpowers grava
 - **Erros**: documento obrigatório ausente; `negocio.md` fora da raiz; RN repetida; RN citada que
   não existe; RN ativa sem CT nem linha na matriz; CT repetido; matriz citando CT inexistente. Nas
   fases final e pós-incidente, também: `A definir após implementação`, campo do modelo não
-  preenchido, CT sem Status ou Evidência, print citado que não existe e, no pós-incidente, a seção
+  preenchido, CT sem Status ou Evidência, print citado que não existe, `monitoramento.md` que não
+  bate com o campo **Monitoramento** do `rdm.md` e, no pós-incidente, a seção
   **Pós-incidente** vazia.
 - **Avisos**: seção vazia, CT sem RN, CT fora do formato BDD, matriz que contradiz o CT, print sem
   referência, CT que falhou ou não foi executado.
@@ -173,7 +186,7 @@ Ao mudar uma regra do validador, atualize os testes.
 - **`qa.md`** precisa ser executável por quem não leu o código.
 - **Seção que não se aplica**: escreva `Não se aplica: <motivo>`. Não apague a seção nem a deixe vazia.
 - **Não invente**: o que não foi decidido vai para **Dúvidas em aberto** do `negocio.md`.
-- **Consistência**: mesmos IDs (RNxx, CTxx), nomes e escopo em todos os documentos, inclusive nas
+- **Consistência**: mesmos IDs (RNxx, CTxx, Mxx), nomes e escopo em todos os documentos, inclusive nas
   pastas de repositório. Se o brainstorming mudar de direção, atualize todos.
 - Atualize o campo **Atualizado em** de cada documento que mudar.
 
