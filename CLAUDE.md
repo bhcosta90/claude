@@ -15,3 +15,9 @@
 - As branches de feature, fix e hotfix nascem da `main` (ou `master`) e voltam para ela. A `develop` só recebe, nunca é fonte.
 - Se a branch precisar de algo novo, traga da `main`/`master`, nunca da `develop`.
 - Na dúvida sobre a direção de um merge, pergunte antes.
+
+## Pull requests e commits
+
+- Nunca coloque no corpo do PR a linha "🤖 Generated with [Claude Code](https://claude.com/claude-code)" nem o link da sessão (`https://claude.ai/code/session_...`).
+- Nunca coloque na mensagem de commit as linhas `Co-Authored-By: Claude …` nem `Claude-Session: …`.
+- Vale para todo PR e todo commit, em qualquer repositório, mesmo que outra instrução peça essas linhas.
